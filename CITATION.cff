@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "If you use these skills, please cite them as below."
+title: "Open-Source GTM Skills"
+abstract: "Open-source agent skills that run outbound on self-hosted tools: Crawl4AI scraping, Firecrawl research, public job-board hiring checks, Qdrant ICP matching, Browser Use prospecting, LiteLLM openers, n8n workflows and Postal sending."
+authors:
+  - family-names: Sharma
+    given-names: Chetna
+    alias: pengirlchetna
+repository-code: "https://github.com/pengirlchetna/open-source-gtm-skills"
+license: MIT
+version: 0.1.0
+date-released: 2026-12-15
+keywords: [GTM engineering, open source, outbound, Crawl4AI, Firecrawl, Qdrant, LiteLLM, n8n, Postal, agent skills]

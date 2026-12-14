@@ -1,0 +1,348 @@
+{
+  "name": "Outbound loop (template)",
+  "nodes": [
+    {
+      "id": "2c10b7a8-4221-5b58-aced-f70111c1b1cb",
+      "name": "Weekdays 07:00",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        300
+      ],
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "0 7 * * 1-5"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "5d90c3ee-40df-5e88-95d9-63339f066241",
+      "name": "Crawl4AI: sources",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        220,
+        300
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://YOUR_SERVER:11235/crawl",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\"urls\": [\"YOUR_SOURCE_URL\"], \"crawler_config\": {\"type\": \"CrawlerRunConfig\", \"params\": {\"check_robots_txt\": true}}}"
+      }
+    },
+    {
+      "id": "382631e6-2511-52db-b681-a1140e30803d",
+      "name": "De-dupe",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        440,
+        300
+      ],
+      "parameters": {
+        "jsCode": "// Keep only domains not seen before. Replace SEEN with a lookup in your sheet or DB.\nconst SEEN = new Set($('Seen domains').all().map(i => i.json.domain));\nreturn $input.all().filter(i => i.json.domain && !SEEN.has(i.json.domain));"
+      }
+    },
+    {
+      "id": "6ed42487-a0a1-5547-8a4c-9b4f75d0cac8",
+      "name": "Hiring check (Greenhouse)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        660,
+        300
+      ],
+      "parameters": {
+        "method": "GET",
+        "url": "=https://boards-api.greenhouse.io/v1/boards/{{ $json.board }}/jobs",
+        "options": {
+          "response": {
+            "response": {
+              "neverError": true
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "e8e60fd6-8d3c-53ae-8795-cb8b921b748a",
+      "name": "Openers via LiteLLM",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        880,
+        300
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://YOUR_SERVER:4000/v1/chat/completions",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\"model\": \"opener-cheap\", \"messages\": [{\"role\": \"user\", \"content\": \"Write one first line from this evidence only, or SKIP: {{ $json.evidence }} ({{ $json.evidence_url }})\"}]}"
+      }
+    },
+    {
+      "id": "dcde14da-fd39-5de3-8e30-1d9c39ba5453",
+      "name": "Daily cap",
+      "type": "n8n-nodes-base.limit",
+      "typeVersion": 1,
+      "position": [
+        1100,
+        300
+      ],
+      "parameters": {
+        "maxItems": 90
+      }
+    },
+    {
+      "id": "2c681e5a-0047-50e4-b44a-0eef56dc35b8",
+      "name": "Ask a person to approve",
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [
+        1320,
+        300
+      ],
+      "parameters": {
+        "fromEmail": "YOUR_FROM",
+        "toEmail": "YOUR_APPROVER",
+        "subject": "Outbound batch ready",
+        "emailFormat": "text",
+        "text": "=Approve today's batch: {{ $execution.resumeUrl }}?ok=1  (no click = nothing sends)"
+      },
+      "executeOnce": true
+    },
+    {
+      "id": "0104ccd6-9f5e-5a28-9db1-36f85443b083",
+      "name": "Wait for approval",
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        1540,
+        300
+      ],
+      "parameters": {
+        "resume": "webhook",
+        "limitWaitTime": true,
+        "limitType": "afterTimeInterval",
+        "resumeAmount": 8,
+        "resumeUnit": "hours"
+      },
+      "executeOnce": true
+    },
+    {
+      "id": "6bbdb892-826f-5495-a664-9f0cc405aa27",
+      "name": "Approved?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        1760,
+        300
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "leftValue": "={{ $json.query && $json.query.ok }}",
+              "rightValue": "1",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        }
+      }
+    },
+    {
+      "id": "2daa7810-d55d-5f74-b700-5ce79ed47ec7",
+      "name": "Approved batch",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1980,
+        300
+      ],
+      "parameters": {
+        "jsCode": "// The approval ran once; bring back the capped batch to send.\nreturn $('Daily cap').all();"
+      }
+    },
+    {
+      "id": "a6234ad2-bdeb-5e5a-9865-f8a54d197c5d",
+      "name": "Send via Postal SMTP",
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [
+        2200,
+        300
+      ],
+      "parameters": {
+        "fromEmail": "YOUR_SENDING_ADDRESS",
+        "toEmail": "={{ $json.email }}",
+        "subject": "={{ $json.subject }}",
+        "emailFormat": "text",
+        "text": "={{ $json.opener }}\n\n{{ $json.body }}"
+      }
+    },
+    {
+      "id": "1629ae13-77c0-5efb-8f2a-23d3adc4d2c1",
+      "name": "Log send",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2420,
+        300
+      ],
+      "parameters": {
+        "jsCode": "// Write domain, email, sent_at, step to your sheet or DB here.\nreturn $input.all().map(i => ({json: {...i.json, sent_at: new Date().toISOString()}}));"
+      }
+    }
+  ],
+  "connections": {
+    "Weekdays 07:00": {
+      "main": [
+        [
+          {
+            "node": "Crawl4AI: sources",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Crawl4AI: sources": {
+      "main": [
+        [
+          {
+            "node": "De-dupe",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "De-dupe": {
+      "main": [
+        [
+          {
+            "node": "Hiring check (Greenhouse)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Hiring check (Greenhouse)": {
+      "main": [
+        [
+          {
+            "node": "Openers via LiteLLM",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Openers via LiteLLM": {
+      "main": [
+        [
+          {
+            "node": "Daily cap",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Daily cap": {
+      "main": [
+        [
+          {
+            "node": "Ask a person to approve",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ask a person to approve": {
+      "main": [
+        [
+          {
+            "node": "Wait for approval",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait for approval": {
+      "main": [
+        [
+          {
+            "node": "Approved?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Approved?": {
+      "main": [
+        [
+          {
+            "node": "Approved batch",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        []
+      ]
+    },
+    "Send via Postal SMTP": {
+      "main": [
+        [
+          {
+            "node": "Log send",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Approved batch": {
+      "main": [
+        [
+          {
+            "node": "Send via Postal SMTP",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {},
+  "meta": {
+    "notes": "Template. Replace every YOUR_ value, add credentials in n8n, run once with 5 test rows to your own inboxes before scheduling. Add a 'Seen domains' node that reads your sheet before De-dupe, and repeat the hiring node for Lever and Ashby."
+  }
+}

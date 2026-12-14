@@ -1,0 +1,24 @@
+{
+  "name": "open-source-gtm-skills",
+  "version": "0.1.0",
+  "description": "Open-Source GTM Skills by Chetna Sharma: The outbound stack on free open-source tools: scrape, research, score, write and send.",
+  "author": {
+    "name": "Chetna Sharma"
+  },
+  "homepage": "https://github.com/pengirlchetna/open-source-gtm-skills",
+  "keywords": [
+    "marketing",
+    "agent-skills",
+    "runable",
+    "gtm",
+    "open-source",
+    "outbound",
+    "crawl4ai",
+    "firecrawl",
+    "browser-use",
+    "qdrant",
+    "litellm",
+    "n8n",
+    "postal"
+  ]
+}

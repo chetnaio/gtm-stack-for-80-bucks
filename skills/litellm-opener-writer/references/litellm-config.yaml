@@ -1,0 +1,28 @@
+# LiteLLM proxy config for outbound openers.
+# Run: litellm --config litellm-config.yaml --port 4000
+# Put real model names you have access to below; these are placeholders.
+model_list:
+  - model_name: opener-cheap
+    litellm_params:
+      model: ollama/YOUR_LOCAL_MODEL          # e.g. a 7B-8B instruct model pulled in Ollama
+      api_base: http://localhost:11434        # from inside Docker: http://host.docker.internal:11434
+  - model_name: opener-cheap-fallback
+    litellm_params:
+      model: YOUR_PROVIDER/YOUR_SMALL_MODEL
+      api_key: os.environ/PROVIDER_API_KEY
+  - model_name: opener-check
+    litellm_params:
+      model: YOUR_PROVIDER/YOUR_STRONG_MODEL
+      api_key: os.environ/PROVIDER_API_KEY
+  - model_name: agent-model                  # drives the browser in browser-agent-prospector
+    litellm_params:
+      model: YOUR_PROVIDER/YOUR_STRONG_MODEL
+      api_key: os.environ/PROVIDER_API_KEY
+
+router_settings:
+  fallbacks: [{"opener-cheap": ["opener-cheap-fallback"]}]
+  num_retries: 2
+  timeout: 60
+
+general_settings:
+  master_key: os.environ/LITELLM_MASTER_KEY
