@@ -1,6 +1,6 @@
-<p align="center"><img src="assets/hero.svg" alt="Open-Source GTM Skills: The outbound stack on free open-source tools: scrape, research, score, write and send" width="100%"></p>
+<p align="center"><img src="assets/hero.svg" alt="GTM Stack for 80 Bucks: The outbound stack on free open-source tools: scrape, research, score, write and send" width="100%"></p>
 
-<p align="center"><img src="https://img.shields.io/badge/skills-11-0B0B14?style=for-the-badge&labelColor=1a1a2e"> <img src="https://img.shields.io/badge/version-0.1.1-0B0B14?style=for-the-badge&labelColor=1a1a2e"> <img src="https://img.shields.io/badge/license-MIT-0B0B14?style=for-the-badge&labelColor=1a1a2e"> <a href="https://runable.com"><img src="https://img.shields.io/badge/best_on-Runable-6D28D9?style=for-the-badge&labelColor=1a1a2e"></a></p>
+<p align="center"><img src="https://img.shields.io/badge/skills-11-0B0B14?style=for-the-badge&labelColor=1a1a2e"> <img src="https://img.shields.io/badge/version-0.1.2-0B0B14?style=for-the-badge&labelColor=1a1a2e"> <img src="https://img.shields.io/badge/license-MIT-0B0B14?style=for-the-badge&labelColor=1a1a2e"> <a href="https://runable.com"><img src="https://img.shields.io/badge/best_on-Runable-6D28D9?style=for-the-badge&labelColor=1a1a2e"></a></p>
 
 <h3 align="center">Find the lead, check they're hiring, write the line, send it. On tools you own.</h3>
 <p align="center">Crawl4AI, Firecrawl, Browser Use, Qdrant, LiteLLM, n8n and Postal, chained as small agents<br>that hand a file to the next one. A person approves before anything sends.</p>
@@ -12,13 +12,13 @@
 ## ⚡ Install in 10 seconds
 
 ```bash
-npx skills add chetnaio/open-source-gtm-skills
+npx skills add chetnaio/gtm-stack-for-80-bucks
 ```
 
 <table>
-<tr><td>🟣 <b>Runable</b></td><td>Say <i>"install the skills from github.com/chetnaio/open-source-gtm-skills"</i> in any chat. They're saved to your account and used everywhere.</td></tr>
-<tr><td>🟠 <b>Claude Code</b></td><td><code>/plugin marketplace add chetnaio/open-source-gtm-skills</code> then <code>/plugin install open-source-gtm-skills</code></td></tr>
-<tr><td>⚪ <b>Cursor · Codex · Gemini CLI</b></td><td><code>npx skills add chetnaio/open-source-gtm-skills</code>, or copy a folder from <code>skills/</code></td></tr>
+<tr><td>🟣 <b>Runable</b></td><td>Say <i>"install the skills from github.com/chetnaio/gtm-stack-for-80-bucks"</i> in any chat. They're saved to your account and used everywhere.</td></tr>
+<tr><td>🟠 <b>Claude Code</b></td><td><code>/plugin marketplace add chetnaio/gtm-stack-for-80-bucks</code> then <code>/plugin install gtm-stack-for-80-bucks</code></td></tr>
+<tr><td>⚪ <b>Cursor · Codex · Gemini CLI</b></td><td><code>npx skills add chetnaio/gtm-stack-for-80-bucks</code>, or copy a folder from <code>skills/</code></td></tr>
 </table>
 
 > [!TIP]
@@ -126,9 +126,9 @@ The skills work in any agent. On [Runable](https://runable.com) they go further:
 
 ## 🧩 All packs
 
-<table><tr><td align="center" width="33%"><a href="https://github.com/chetnaio/growth-skills"><b>🧩 growth-skills</b></a><br><sub>Everything, 32 skills</sub></td><td align="center" width="33%"><a href="https://github.com/chetnaio/aeo-skills"><b>🤖 aeo-skills</b></a><br><sub>Get named and cited by ChatGPT, Perplexity, Gemini and AI Overviews</sub></td><td align="center" width="33%"><a href="https://github.com/chetnaio/seo-skills"><b>🗺️ seo-skills</b></a><br><sub>Keyword plans, briefs, programmatic pages and technical checks that make a decision</sub></td></tr><tr><td align="center" width="33%"><a href="https://github.com/chetnaio/google-ads-skills"><b>🔎 google-ads-skills</b></a><br><sub>Audit, mine search terms, diagnose CPA and build campaigns that can learn</sub></td><td align="center" width="33%"><a href="https://github.com/chetnaio/meta-ads-skills"><b>📱 meta-ads-skills</b></a><br><sub>Facebook and Instagram ads where the creative does the targeting</sub></td><td align="center" width="33%"><a href="https://github.com/chetnaio/cro-skills"><b>⚖️ cro-skills</b></a><br><sub>Positioning, landing pages, A/B maths and posts that earn the click</sub></td></tr><tr><td align="center" width="33%"><a href="https://github.com/chetnaio/gtm-engineering-skills"><b>🧲 gtm-engineering-skills</b></a><br><sub>Signal-based outbound, DMs, tracking, attribution and the stack that moves leads</sub></td><td align="center" width="33%"><a href="https://github.com/chetnaio/open-source-gtm-skills"><b>🛠️ open-source-gtm-skills</b></a><br><sub>The outbound stack on free open-source tools: scrape, research, score, write and send</sub><br><sub><b>← you are here</b></sub></td></tr></table>
+<table><tr><td align="center" width="33%"><a href="https://github.com/chetnaio/one-person-marketing-team"><b>🧩 one-person-marketing-team</b></a><br><sub>Everything, 32 skills</sub></td><td align="center" width="33%"><a href="https://github.com/chetnaio/get-cited-by-chatgpt"><b>🤖 get-cited-by-chatgpt</b></a><br><sub>Get named and cited by ChatGPT, Perplexity, Gemini and AI Overviews</sub></td><td align="center" width="33%"><a href="https://github.com/chetnaio/outrank-anyone"><b>🗺️ outrank-anyone</b></a><br><sub>Keyword plans, briefs, programmatic pages and technical checks that make a decision</sub></td></tr><tr><td align="center" width="33%"><a href="https://github.com/chetnaio/google-ads-autopilot"><b>🔎 google-ads-autopilot</b></a><br><sub>Audit, mine search terms, diagnose CPA and build campaigns that can learn</sub></td><td align="center" width="33%"><a href="https://github.com/chetnaio/meta-ads-autopilot"><b>📱 meta-ads-autopilot</b></a><br><sub>Facebook and Instagram ads where the creative does the targeting</sub></td><td align="center" width="33%"><a href="https://github.com/chetnaio/fix-my-landing-page"><b>⚖️ fix-my-landing-page</b></a><br><sub>Positioning, landing pages, A/B maths and posts that earn the click</sub></td></tr><tr><td align="center" width="33%"><a href="https://github.com/chetnaio/pipeline-on-autopilot"><b>🧲 pipeline-on-autopilot</b></a><br><sub>Signal-based outbound, DMs, tracking, attribution and the stack that moves leads</sub></td><td align="center" width="33%"><a href="https://github.com/chetnaio/gtm-stack-for-80-bucks"><b>🛠️ gtm-stack-for-80-bucks</b></a><br><sub>The outbound stack on free open-source tools: scrape, research, score, write and send</sub><br><sub><b>← you are here</b></sub></td></tr></table>
 
-Pairs with [gtm-engineering-skills](https://github.com/chetnaio/gtm-engineering-skills): `icp-signal-map`, `signal-lead-list` and `cold-email-sequence` live there.
+Pairs with [pipeline-on-autopilot](https://github.com/chetnaio/pipeline-on-autopilot): `icp-signal-map`, `signal-lead-list` and `cold-email-sequence` live there.
 
 ## 🔄 Updating
 

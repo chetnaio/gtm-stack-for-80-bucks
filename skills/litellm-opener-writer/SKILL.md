@@ -67,5 +67,5 @@ Cost: $0.38 per 1,000 on the fallback model (ESTIMATED); 91% ran locally.
 ## What it won't do
 
 - Invent a detail, a mutual connection or a compliment.
-- Write the whole email. The body comes from `cold-email-sequence` (gtm-engineering-skills).
+- Write the whole email. The body comes from `cold-email-sequence` (pipeline-on-autopilot).
 - Send anything. A person approves the batch first.

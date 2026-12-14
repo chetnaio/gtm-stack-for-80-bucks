@@ -61,7 +61,7 @@ it and confirms. https://www.linkedin.com/legal/user-agreement
 
 Adds `first_name,last_name,title,proof_url,found_by` (`page`, `agent`, `person`) to the accounts
 file, plus a note: found per method, cost per found person, accounts with no answer.
-Emails come from your verify step (see `signal-lead-list` in gtm-engineering-skills), never guessed.
+Emails come from your verify step (see `signal-lead-list` in pipeline-on-autopilot), never guessed.
 
 ## Example
 

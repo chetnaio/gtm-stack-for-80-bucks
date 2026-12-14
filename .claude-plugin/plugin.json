@@ -1,11 +1,11 @@
 {
-  "name": "open-source-gtm-skills",
-  "version": "0.1.1",
-  "description": "Open-Source GTM Skills by Chetna Sharma: The outbound stack on free open-source tools: scrape, research, score, write and send.",
+  "name": "gtm-stack-for-80-bucks",
+  "version": "0.1.2",
+  "description": "GTM Stack for 80 Bucks by Chetna Sharma: The outbound stack on free open-source tools: scrape, research, score, write and send.",
   "author": {
     "name": "Chetna Sharma"
   },
-  "homepage": "https://github.com/chetnaio/open-source-gtm-skills",
+  "homepage": "https://github.com/chetnaio/gtm-stack-for-80-bucks",
   "keywords": [
     "marketing",
     "agent-skills",

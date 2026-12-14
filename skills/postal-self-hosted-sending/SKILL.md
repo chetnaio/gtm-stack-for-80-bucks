@@ -9,7 +9,7 @@ version: 0.1.0
 # Postal self-hosted sending
 
 Load `../marketing-ground-rules/SKILL.md` first. The copy and the stop rules live in
-`cold-email-sequence` (gtm-engineering-skills); this skill is the pipe.
+`cold-email-sequence` (pipeline-on-autopilot); this skill is the pipe.
 
 ## Phase 1: should you, yet?
 
