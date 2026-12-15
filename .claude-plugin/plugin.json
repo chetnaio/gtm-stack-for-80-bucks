@@ -1,7 +1,7 @@
 {
   "name": "gtm-stack-for-80-bucks",
-  "version": "0.1.2",
-  "description": "GTM Stack for 80 Bucks by Chetna Sharma: The outbound stack on free open-source tools: scrape, research, score, write and send.",
+  "version": "0.1.3",
+  "description": "GTM Stack for 80 Bucks by Chetna Sharma: Outbound that runs on the AI plan you already pay for, plus one ~$80 server. No new seats.",
   "author": {
     "name": "Chetna Sharma"
   },

@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.3 (2026-12-15)
+
+- Sharper pitch: runs on the AI plan you already pay for, plus one ~$80 server.
+
 ## 0.1.2 (2026-12-14)
 
 - Renamed from open-source-gtm-skills to gtm-stack-for-80-bucks. Old links and install commands redirect.

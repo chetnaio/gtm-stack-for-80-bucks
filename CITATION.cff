@@ -8,6 +8,6 @@ authors:
     alias: chetnaio
 repository-code: "https://github.com/chetnaio/gtm-stack-for-80-bucks"
 license: MIT
-version: "0.1.2"
+version: "0.1.3"
 date-released: 2026-12-14
 keywords: [GTM engineering, open source, outbound, Crawl4AI, Firecrawl, Qdrant, LiteLLM, n8n, Postal, agent skills]
